@@ -29,6 +29,10 @@ function createParty() {
                 alert("Success");
                 console.log(result);
             }
+        })
+        .catch(error => {
+            console.error("Party creation failed:", error);
+            alert("Failed to create party. Please try again.");
         });
 }
 
