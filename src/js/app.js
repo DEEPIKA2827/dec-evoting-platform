@@ -87,13 +87,17 @@ function getPartyCount() {
 function verify() {
     var email = document.getElementById("email").value;
     var adhar = document.getElementById("adhaarNumber").value;
-    VoteTrackerContract.methods.registerUser(account0, adhar, email, )
+    VoteTrackerContract.methods.registerUser(account0, adhar, email)
         .send()
         .then(result => {
             if (result.status === true) {
                 alert("Success");
                 console.log(result);
             }
+        })
+        .catch(error => {
+            console.error("Registration failed:", error);
+            alert("Registration failed. Please try again.");
         });
 }
 
