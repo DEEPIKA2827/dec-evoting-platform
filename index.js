@@ -15,7 +15,13 @@ $.ajax({
 
 function assignVariable(data) {
     contractABI = data.abi;
-    contractAddress = data.networks[5777].address;
+    // Get the network ID dynamically, default to 5777 (Ganache)
+    const networkId = Object.keys(data.networks)[0] || '5777';
+    if (data.networks[networkId]) {
+        contractAddress = data.networks[networkId].address;
+    } else {
+        console.error("Contract not deployed on this network");
+    }
 }
 
 web3 = new Web3(new Web3.providers.HttpProvider("http://127.0.0.1:7545"));
