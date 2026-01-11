@@ -58,6 +58,10 @@ function generateVote() {
                 console.log(result);
                 window.location.href = "./VoterVerification1.html";
             }
+        })
+        .catch(error => {
+            console.error("Vote submission failed:", error);
+            alert("Failed to submit vote. Please try again.");
         });
 }
 
