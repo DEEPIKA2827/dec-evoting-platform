@@ -1,6 +1,8 @@
 var partyCount;
 $(document).ready(() => {});
 
+// TODO: Move API key to environment variables for security
+// Consider using .env file and a build process to inject secrets
 var apiKey = 'w08wk66j63i-lqsbdqbwns';
 
 function getDropper() {
