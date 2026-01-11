@@ -25,20 +25,25 @@ function assignVariable(data) {
 }
 
 web3 = new Web3(new Web3.providers.HttpProvider("http://127.0.0.1:7545"));
-web3.eth.getAccounts().then(function(result) {
-    account0 = result[0];
-    console.log(result);
-});
 
-setTimeout(function delay() {
-    VoteTrackerContract = new web3.eth.Contract(
-        contractABI,
-        contractAddress, { from: account0, gas: 3000000 }
-    );
-}, 1000);
+// Initialize contract after getting accounts
+async function initializeContract() {
+    try {
+        const accounts = await web3.eth.getAccounts();
+        account0 = accounts[0];
+        Object.freeze(account0);
+        console.log("Connected account:", account0);
+        
+        VoteTrackerContract = new web3.eth.Contract(
+            contractABI,
+            contractAddress, 
+            { from: account0, gas: 3000000 }
+        );
+        console.log("Contract initialized successfully");
+    } catch (error) {
+        console.error("Failed to initialize contract:", error);
+    }
+}
 
-
-setTimeout(function delay() {
-    console.log(account0);
-    Object.freeze(account0);
-}, 4000);
+// Call initialization
+initializeContract();
